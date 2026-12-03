@@ -2750,26 +2750,26 @@ body[data-theme="dark"] .pnext{background:#151210}
     return d[Math.floor(Math.random() * d.length)];
   }
 
-  var P = [], MAX = 40, raf = 0, prevT = 0;
+  var P = [], MAX = 56, raf = 0, prevT = 0;
   function add(x, y, burst){
     if (P.length >= MAX) return;
-    var n = burst ? 1 + Math.floor(Math.random() * 2) : 1;
+    var n = burst ? 2 + Math.floor(Math.random() * 2) : 1;
     for (var i = 0; i < n; i++){
       var ang, sp;
-      if (burst){ ang = Math.random() * Math.PI * 2; sp = 1.6 + Math.random() * 3.2; }
-      else { ang = Math.PI / 2 + (Math.random() - 0.5) * 2.0; sp = 0.3 + Math.random() * 0.9; }
+      if (burst){ ang = Math.random() * Math.PI * 2; sp = 1.9 + Math.random() * 3.6; }
+      else { ang = Math.PI / 2 + (Math.random() - 0.5) * 2.0; sp = 0.45 + Math.random() * 1.1; }
       P.push({
         x: x + (Math.random() - 0.5) * 8, y: y + (Math.random() - 0.5) * 8,
-        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (burst ? 1.4 : 0.6),
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (burst ? 1.7 : 0.8),
         g: 0.08 + Math.random() * 0.05,
-        w: 2.5 + Math.random() * 1.5,
-        h: 4 + Math.random() * 2,
+        w: 3 + Math.random() * 1.8,
+        h: 4.5 + Math.random() * 2.2,
         rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 5,
         fl: Math.random() * Math.PI * 2, vf: 2.5 + Math.random() * 4,
         sw: Math.random() * Math.PI * 2, vsw: 1.2 + Math.random() * 1.6,
         c: pick(), age: 0,
-        max: burst ? 420 + Math.random() * 220 : 360 + Math.random() * 240,
-        op: burst ? 0.42 : 0.30
+        max: burst ? 480 + Math.random() * 240 : 420 + Math.random() * 260,
+        op: burst ? 0.52 : 0.38
       });
     }
   }
@@ -2808,8 +2808,8 @@ body[data-theme="dark"] .pnext{background:#151210}
     var dx = e.clientX - px, dy = e.clientY - py, d = Math.sqrt(dx * dx + dy * dy);
     px = e.clientX; py = e.clientY;
     acc += d;
-    if (acc < 90) return;
-    var n = Math.min(1, Math.floor(acc / 90));
+    if (acc < 64) return;
+    var n = Math.min(2, Math.floor(acc / 64));
     acc = 0;
     for (var i = 0; i < n; i++) add(e.clientX, e.clientY, false);
     kick();
