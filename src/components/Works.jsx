@@ -31,7 +31,7 @@ const works = [
     title: '平面视觉设计',
     cat: '品牌 · 海报 · 物料',
     img: `${b}works/pingmian.webp`,
-    detail: `${b}mhw.html`
+    detail: `${b}pingmian-brand.html`
   },
   {
     title: 'AIGC 设计',
