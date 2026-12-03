@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>503 · 服务不可用 · 穆宏伟</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231A0902'/%3E%3Ctext x='32' y='45' font-family='Helvetica,PingFang SC,sans-serif' font-size='34' fill='%23FFF9F7' text-anchor='middle'%3E%E7%A9%86%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --paper:#FFF9F7; --ink:#1A0902; --frame:#E8E2DD; --line:rgba(26,9,2,.13);
+  --line-2:rgba(26,9,2,.07); --muted:rgba(26,9,2,.54); --card-mat:#FFFCFA;
+  --accent:#FF5610; --pink:#E2419B;
+  --sans:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--frame);color:var(--ink);
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;padding:8px}
+.panel{min-height:calc(100dvh - 16px);background:var(--paper);border-radius:7px;overflow:hidden;display:flex;flex-direction:column}
+.nf{flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(58px,7vh,76px) clamp(16px,2.4vw,30px) clamp(18px,2.6vh,26px)}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.nf-head{display:flex;align-items:center;gap:9px;color:var(--muted);margin-bottom:clamp(6px,1.6vh,16px)}
+.nf-dot{width:6px;height:6px;border-radius:2px;background:var(--accent);transform:rotate(18deg)}
+.nf-stage{position:relative;width:100%;height:clamp(206px,31vh,300px);display:grid;place-items:center;flex:0 0 auto}
+.nf-code{position:relative;z-index:3;margin:0;font-weight:700;letter-spacing:-.055em;
+  font-size:clamp(88px,15vw,198px);line-height:.86;color:var(--ink);user-select:none}
+.nf-cards{position:absolute;inset:0;z-index:1;pointer-events:none}
+.nc{position:absolute;display:grid;place-items:center;border-radius:5px;
+  font-family:var(--mono);letter-spacing:.1em;line-height:1;
+  transform:rotate(var(--rot,0deg));box-shadow:0 8px 20px rgba(26,9,2,.1);
+  opacity:0;animation:ncIn .64s cubic-bezier(.2,.75,.2,1) var(--d,0s) forwards,
+    ncBob 7.2s ease-in-out var(--db,0s) infinite alternate}
+@keyframes ncIn{from{opacity:0}to{opacity:1}}
+@keyframes ncBob{from{translate:0 0}to{translate:0 -6px}}
+.nc b{font-weight:500;font-size:13px}
+.nc i{font-style:normal;position:absolute;right:5px;bottom:4px;font-size:7.5px;opacity:.55;letter-spacing:.08em}
+.nc.orange{background:#FF5610;color:#FFF9F7}
+.nc.pink{background:#E2419B;color:#FFF9F7}
+.nc.ink{background:#1A0902;color:#FFD9C6}
+.nc.paper{background:var(--card-mat);color:var(--muted);border:1px solid var(--line)}
+.nc.soft{background:#FFE2D3;color:#8A2A05}
+.nc.c1{left:1.5%;top:4%;width:64px;height:84px;--rot:-13deg;--d:.08s;--db:-2s}
+.nc.c2{left:6%;bottom:4%;width:52px;height:52px;--rot:9deg;--d:.2s;--db:-4.2s}
+.nc.c3{left:23%;top:9%;width:40px;height:40px;--rot:18deg;--d:.32s;--db:-1.2s}
+.nc.c4{right:1.5%;top:6%;width:56px;height:72px;--rot:11deg;--d:.16s;--db:-3.4s}
+.nc.c5{right:7%;top:40%;width:48px;height:48px;--rot:-8deg;--d:.28s;--db:-5s}
+.nc.c6{right:1.5%;bottom:6%;width:80px;height:56px;--rot:-15deg;--d:.38s;--db:-1.6s}
+.nc.c7{left:1.5%;top:52%;width:50px;height:50px;--rot:21deg;--d:.24s;--db:-6.2s}
+.nc.c8{left:19%;bottom:3%;width:44px;height:44px;--rot:-7deg;--d:.44s;--db:-2.6s}
+.nc.c9{right:18%;bottom:1%;width:68px;height:42px;--rot:13deg;--d:.34s;--db:-7s;z-index:4}
+.nc.c10{left:12%;top:22%;width:34px;height:34px;--rot:-19deg;--d:.5s;--db:-3.8s}
+.nf-txt{text-align:center;margin-top:clamp(10px,2.4vh,22px)}
+.nf-txt h2{font-size:clamp(18px,2.2vw,26px);font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.nf-txt p{max-width:44ch;margin:0 auto;color:var(--muted);font-size:13.5px;line-height:1.75}
+.nf-act{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:clamp(16px,3vh,26px)}
+.nf-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 18px;
+  border-radius:7px;border:1px solid var(--line);color:var(--ink);font-size:12.5px;text-decoration:none;
+  transition:background .25s,border-color .25s,color .25s,transform .25s}
+.nf-btn.primary{background:var(--accent);border-color:var(--accent);color:#FFF9F7}
+.nf-btn:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--accent)}
+.nf-btn.primary:hover{background:#E94B06;border-color:#E94B06;color:#FFF9F7}
+.nf-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;
+  padding-top:clamp(14px,2.6vh,24px);color:var(--muted)}
+@media (max-width:900px){
+  .nf{padding:52px 14px 16px}
+  .nf-stage{height:clamp(150px,23vh,186px)}
+  .nf-code{font-size:clamp(70px,19vw,104px)}
+  .nc.c1{width:46px;height:58px;left:2%;top:4%}
+  .nc.c2{width:38px;height:38px;left:6%;bottom:4%}
+  .nc.c3{display:none}
+  .nc.c4{width:42px;height:54px;right:2%;top:4%}
+  .nc.c5{display:none}
+  .nc.c6{width:56px;height:40px;right:2%;bottom:4%}
+  .nc.c7{display:none}
+  .nc.c8{width:40px;height:40px;left:18%;bottom:2%}
+  .nc.c9{width:52px;height:34px;right:24%;top:8%;bottom:auto}
+  .nc.c10{display:none}
+  .nf-txt h2{font-size:19px}
+  .nf-txt p{font-size:12.5px}
+  .nf-btn{height:40px;flex:1 1 0;min-width:130px}
+  .nf-foot{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){.nc{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="nf">
+    <div class="nf-head"><span class="nf-dot"></span><span class="mono">ERROR / 503 / SERVICE UNAVAILABLE</span></div>
+    <div class="nf-stage">
+      <div class="nf-code" aria-hidden="true">503</div>
+      <div class="nf-cards" aria-hidden="true">
+        <span class="nc orange c1"><b>05</b><i>P</i></span>
+        <span class="nc pink c2"><i>02</i></span>
+        <span class="nc soft c3"><i>06</i></span>
+        <span class="nc ink c4"><b>?</b><i>503</i></span>
+        <span class="nc paper c5"><i>03</i></span>
+        <span class="nc orange c6"><b>503</b></span>
+        <span class="nc ink c7"><i>01</i></span>
+        <span class="nc paper c8"><i>04</i></span>
+        <span class="nc pink c9"><i>05</i></span>
+        <span class="nc paper c10"><i>&middot;</i></span>
+      </div>
+    </div>
+    <div class="nf-txt">
+      <h2>服务暂时不可用</h2>
+      <p>站点正在维护或处于访问高峰，请稍后再试。</p>
+    </div>
+    <div class="nf-act">
+      <a class="nf-btn primary" href="/">回到首页 <span aria-hidden="true">&rarr;</span></a>
+      <a class="nf-btn" href="/#works">看作品精选</a>
+    </div>
+    <div class="nf-foot"><span class="mono">MU HONGWEI / PORTFOLIO 2026</span><span class="mono">XI'AN &middot; CN</span></div>
+  </div>
+</div>
+</body>
+</html>
