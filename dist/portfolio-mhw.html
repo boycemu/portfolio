@@ -2750,26 +2750,26 @@ body[data-theme="dark"] .pnext{background:#151210}
     return d[Math.floor(Math.random() * d.length)];
   }
 
-  var P = [], MAX = 160, raf = 0, prevT = 0;
+  var P = [], MAX = 70, raf = 0, prevT = 0;
   function add(x, y, burst){
     if (P.length >= MAX) return;
-    var n = burst ? 8 + Math.floor(Math.random() * 7) : 1;
+    var n = burst ? 3 + Math.floor(Math.random() * 3) : 1;
     for (var i = 0; i < n; i++){
       var ang, sp;
-      if (burst){ ang = Math.random() * Math.PI * 2; sp = 2.6 + Math.random() * 7.4; }
-      else { ang = Math.PI / 2 + (Math.random() - 0.5) * 2.0; sp = 0.5 + Math.random() * 2.1; }
+      if (burst){ ang = Math.random() * Math.PI * 2; sp = 2.2 + Math.random() * 5.0; }
+      else { ang = Math.PI / 2 + (Math.random() - 0.5) * 2.0; sp = 0.4 + Math.random() * 1.4; }
       P.push({
         x: x + (Math.random() - 0.5) * 8, y: y + (Math.random() - 0.5) * 8,
-        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (burst ? 2.6 : 1.1),
-        g: 0.12 + Math.random() * 0.09,
-        w: (burst ? 5 : 4) + Math.random() * 4,
-        h: (burst ? 7 : 6) + Math.random() * 5,
-        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 6,
-        fl: Math.random() * Math.PI * 2, vf: 3 + Math.random() * 6,
-        sw: Math.random() * Math.PI * 2, vsw: 1.4 + Math.random() * 2.0,
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (burst ? 2.0 : 0.9),
+        g: 0.10 + Math.random() * 0.07,
+        w: 3 + Math.random() * 2,
+        h: 5 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 5,
+        fl: Math.random() * Math.PI * 2, vf: 2.5 + Math.random() * 4,
+        sw: Math.random() * Math.PI * 2, vsw: 1.2 + Math.random() * 1.6,
         c: pick(), age: 0,
-        max: burst ? 900 + Math.random() * 620 : 720 + Math.random() * 480,
-        op: burst ? 0.85 : 0.7
+        max: burst ? 600 + Math.random() * 300 : 480 + Math.random() * 320,
+        op: burst ? 0.55 : 0.42
       });
     }
   }
@@ -2808,8 +2808,8 @@ body[data-theme="dark"] .pnext{background:#151210}
     var dx = e.clientX - px, dy = e.clientY - py, d = Math.sqrt(dx * dx + dy * dy);
     px = e.clientX; py = e.clientY;
     acc += d;
-    if (acc < 28) return;
-    var n = Math.min(2, Math.floor(acc / 28));
+    if (acc < 56) return;
+    var n = Math.min(1, Math.floor(acc / 56));
     acc = 0;
     for (var i = 0; i < n; i++) add(e.clientX, e.clientY, false);
     kick();
