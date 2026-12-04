@@ -1727,9 +1727,10 @@ body[data-theme="dark"] .pnext{background:#151210}
         var g=dBody.querySelector('.dgal');
         if(pr&&pr.gallery&&pr.gallery.length&&g){
           g.innerHTML=pr.gallery.map(function(it){
-            if(it.video) return '<video class="dgal-video" src="'+it.video+'" poster="'+(it.poster||'')+'" controls playsinline preload="metadata"></video>';
+            if(it.video) return '<video class="dgal-video" src="'+it.video+'" poster="'+(it.poster||'')+'" controls autoplay muted loop playsinline preload="metadata"></video>';
             return '<img loading="lazy" src="'+it.src+'" alt="'+(it.alt||pr.name)+'">';
           }).join('');
+          [].forEach.call(g.querySelectorAll('video'), function(v){ v.muted=true; var p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){}); });
         }
       }
       dIndex.textContent=('0'+(idx+1)).slice(-2)+' / 06';
@@ -2343,9 +2344,10 @@ body[data-theme="dark"] .pnext{background:#151210}
         if(pr.img && !pr.noCover) imgs.push({src:pr.img,alt:pr.alt||pr.name});
         if(pr.gallery) pr.gallery.forEach(function(it){ if(it.src!==pr.img) imgs.push(it); });
         g.innerHTML=imgs.map(function(it){
-          if(it.video) return '<video class="dgal-video" src="'+it.video+'" poster="'+(it.poster||'')+'" controls playsinline preload="metadata"></video>';
+          if(it.video) return '<video class="dgal-video" src="'+it.video+'" poster="'+(it.poster||'')+'" controls autoplay muted loop playsinline preload="metadata"></video>';
           return '<img loading="lazy" src="'+it.src+'" alt="'+(it.alt||pr.name)+'">';
         }).join('');
+        [].forEach.call(g.querySelectorAll('video'), function(v){ v.muted=true; var p=v.play&&v.play(); if(p&&p.catch) p.catch(function(){}); });
         /* 末尾 NEXT：整块一屏，点一下进下一件（照参考站 pm-next-project） */
         var pi=0;
         for(var pk2=0;pk2<PROJECTS.length;pk2++){ if(PROJECTS[pk2].id===pid){ pi=pk2; break; } }
