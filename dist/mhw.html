@@ -450,6 +450,7 @@ body[data-theme="dark"] .pl-proj{background:var(--td,var(--paper))}
 .dmeta .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .dgal{display:grid;gap:8px;margin:22px 0}
 .dgal img{width:100%;border-radius:5px;object-fit:cover}
+.dgal video{width:100%;border-radius:5px;object-fit:cover;display:block;background:#06131f}
 .dtext{display:grid;gap:22px;margin-top:26px}
 .dtext .blk .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .dtext .blk p{margin:8px 0 0;font-size:13.5px;line-height:1.85;max-width:56ch}
@@ -496,6 +497,7 @@ body[data-theme="dark"] .pl-proj{background:var(--td,var(--paper))}
   .dgal img:first-child{grid-row:span 2}
   .dgal img:first-child{height:100%;max-height:560px}
   .dgal img:not(:first-child){height:184px}
+  .dgal video:not(:first-child){height:184px}
 }
 /* ===== 移动端底部胶囊导航（≤900px 显示） ===== */
 .mnav,.mnav-veil{display:none}
@@ -595,6 +597,7 @@ body[data-theme="dark"] .pl-proj{background:var(--td,var(--paper))}
 .sub.proj-on{padding:0}
 .sub.proj-on .dgal{grid-template-columns:1fr;gap:0;margin:0;overflow:hidden}
 .sub.proj-on .dgal img{width:100%;height:auto;max-height:none;border-radius:0;display:block}
+.sub.proj-on .dgal video{width:100%;height:auto;max-height:none;border-radius:0;display:block}
 .sub.proj-on .dgal img:first-child{grid-row:auto}
 .dgal.rv img:not(.nximg){opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1)}
 .dgal.rv img.in{opacity:1;transform:none}
@@ -1723,6 +1726,7 @@ body[data-theme="dark"] .pnext{background:#151210}
         var g=dBody.querySelector('.dgal');
         if(pr&&pr.gallery&&pr.gallery.length&&g){
           g.innerHTML=pr.gallery.map(function(it){
+            if(it.video) return '<video class="dgal-video" src="'+it.video+'" poster="'+(it.poster||'')+'" controls playsinline preload="metadata"></video>';
             return '<img src="'+it.src+'" alt="'+(it.alt||pr.name)+'">';
           }).join('');
         }
@@ -1939,7 +1943,7 @@ body[data-theme="dark"] .pnext{background:#151210}
         {id:'p8',no:'07',name:'防洪“四预”智慧水利平台',cat:'智慧水利 · 大屏可视化',year:'2023',tone:'dark',img:'assets/p8-cover.jpg',alt:'防洪“四预”智慧水利平台 · 三维流域地形大屏封面',
          sub:'预报 · 预警 · 预演 · 预案 一体化管控平台',
          grad:'linear-gradient(140deg,#04121f,#0a2f4d 58%,#12567a)',
-         gallery:[{src:'assets/p8-a1.jpg',alt:'组件规范 · 站点监测、雨量指标、天气与预警状态组件'},{src:'assets/p8-a2.jpg',alt:'地图效果 · 默认 / 区域 / 天气 / 线路调度四类三维地图'},{src:'assets/p8-a3.jpg',alt:'图标指针 · 天气水文救援图标与站点定位坐标'},{src:'assets/p8-a4.jpg',alt:'实时监测 · 站点与水库数据库、水库站点详情信息'},{src:'assets/p8-a5.jpg',alt:'洪水预报与预警 · 流域雨情预报、水位与雨量预警'},{src:'assets/p8-a6.jpg',alt:'调度预演与预案 · 调度方案结果对比、人员物资后勤保障'},{src:'assets/p8-a7.jpg',alt:'主要页面预览 · 全量大屏界面总览墙'}]}
+         gallery:[{src:'assets/p8-a1.jpg',alt:'组件规范 · 站点监测、雨量指标、天气与预警状态组件'},{src:'assets/p8-a2.jpg',alt:'地图效果 · 默认 / 区域 / 天气 / 线路调度四类三维地图'},{src:'assets/p8-a3.jpg',alt:'图标指针 · 天气水文救援图标与站点定位坐标'},{src:'assets/p8-a4.jpg',alt:'实时监测 · 站点与水库数据库、水库站点详情信息'},{src:'assets/p8-a5.jpg',alt:'洪水预报与预警 · 流域雨情预报、水位与雨量预警'},{src:'assets/p8-a6.jpg',alt:'调度预演与预案 · 调度方案结果对比、人员物资后勤保障'},{src:'assets/p8-a7.jpg',alt:'主要页面预览 · 全量大屏界面总览墙'},{video:'assets/p8-video.mp4',poster:'assets/p8-video-poster.jpg',alt:'防洪“四预”平台 · 大屏演示视频'}]}
       ];
       var CARD_START=1;
       function cardHTML(p,i){
@@ -2338,6 +2342,7 @@ body[data-theme="dark"] .pnext{background:#151210}
         if(pr.img && !pr.noCover) imgs.push({src:pr.img,alt:pr.alt||pr.name});
         if(pr.gallery) pr.gallery.forEach(function(it){ if(it.src!==pr.img) imgs.push(it); });
         g.innerHTML=imgs.map(function(it){
+          if(it.video) return '<video class="dgal-video" src="'+it.video+'" poster="'+(it.poster||'')+'" controls playsinline preload="metadata"></video>';
           return '<img src="'+it.src+'" alt="'+(it.alt||pr.name)+'">';
         }).join('');
         /* 末尾 NEXT：整块一屏，点一下进下一件（照参考站 pm-next-project） */
