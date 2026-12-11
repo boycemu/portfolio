@@ -105,8 +105,8 @@ a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offs
   pointer-events:none;z-index:1}
 .card.up{--dy:-410px;opacity:.86}
 .card.down{--dy:410px;opacity:.86}
-/* 入场收拢帧：所有卡片按原尺寸摞到中心，轻微错位 */
-.cards.intro .card{opacity:1;transform:translate(-50%,-50%) translate(var(--ix,0px),var(--iy,0px)) rotate(var(--ir,0deg));transition:none}
+/* 入场收拢帧：所有卡片在中心错开摞叠，起始略缩 */
+.cards.intro .card{opacity:1;transform:translate(-50%,-50%) translate(var(--ix,0px),var(--iy,0px)) rotate(var(--ir,0deg)) scale(.92);transition:none}
 @media (hover:hover){
   .scene:hover .cards{overflow:visible}
   .scene:hover .card.on{width:100%;height:calc(100% + 58px);border-radius:0;transform:translate(-50%,-50%) translateY(-29px)}
@@ -2119,22 +2119,28 @@ body[data-theme="dark"] .pnext{background:#151210}
         function playIntro(){
           cards.forEach(function(c,i){
             var s=i%2?1:-1;
-            c.style.setProperty('--ix',(s*(12+(i%3)*9))+'px');
-            c.style.setProperty('--iy',(s*9)+'px');
-            c.style.setProperty('--ir',(s*3)+'deg');
+            c.style.setProperty('--ix',(s*(18+(i%3)*10))+'px');
+            c.style.setProperty('--iy',(s*12)+'px');
+            c.style.setProperty('--ir',(s*4)+'deg');
             c.style.opacity='1';
+            c.style.zIndex=c.classList.contains('on')?'5':(i%2?'6':'2');
           });
           cardsWrap.classList.add('intro');
           requestAnimationFrame(function(){
             requestAnimationFrame(function(){
               setTimeout(function(){
                 cardsWrap.classList.remove('intro');
-                cards.forEach(function(c,i){ c.style.transitionDelay=(i*70)+'ms'; });
+                cards.forEach(function(c,i){
+                  c.style.transitionDelay=(i*55)+'ms';
+                  c.style.transition='transform .82s cubic-bezier(.3,1.35,.4,1), opacity .5s ease';
+                });
                 setTimeout(function(){ cards.forEach(function(c){
                   c.style.transitionDelay='';
+                  c.style.transition='';
+                  c.style.zIndex='';
                   c.style.removeProperty('--ix'); c.style.removeProperty('--iy'); c.style.removeProperty('--ir');
                 }); paint(); },1500);
-              },260);
+              },240);
             });
           });
         }
