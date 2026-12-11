@@ -105,6 +105,8 @@ a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offs
   pointer-events:none;z-index:1}
 .card.up{--dy:-410px;opacity:.86}
 .card.down{--dy:410px;opacity:.86}
+/* 入场收拢帧：所有卡片先叠到中心 */
+.cards.intro .card{opacity:.22;transform:translate(-50%,-50%) scale(.6);transition:none}
 @media (hover:hover){
   .scene:hover .cards{overflow:visible}
   .scene:hover .card.on{width:100%;height:calc(100% + 58px);border-radius:0;transform:translate(-50%,-50%) translateY(-29px)}
@@ -1876,6 +1878,8 @@ body[data-theme="dark"] .pnext{background:#151210}
         if(lotAnim){ try{ lotAnim.destroy(); }catch(e){} lotAnim=null; }
         ld.style.opacity='0';
         setTimeout(function(){ if(ld.parentNode) ld.parentNode.removeChild(ld); },420);
+        document.body.classList.add('site-shown');
+        window.dispatchEvent(new Event('paper-shown'));
       }
       function setNum(v){
         var t=(v<10?'0':'')+v;
@@ -2109,6 +2113,22 @@ body[data-theme="dark"] .pnext{background:#151210}
       }
       buildCm();
       go(CARD_START);
+      /* 入场：卡片先聚拢到中心，再依次散开就位 */
+      (function(){
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        function playIntro(){
+          cardsWrap.classList.add('intro');
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){
+              cardsWrap.classList.remove('intro');
+              cards.forEach(function(c,i){ c.style.transitionDelay=(i*70)+'ms'; });
+              setTimeout(function(){ cards.forEach(function(c){ c.style.transitionDelay=''; }); },1500);
+            });
+          });
+        }
+        if(document.body.classList.contains('site-shown')) playIntro();
+        else window.addEventListener('paper-shown',playIntro,{once:true});
+      })();
     }
 
     /* ---------- 统一点击分发 ---------- */
